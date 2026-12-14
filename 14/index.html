@@ -111,8 +111,8 @@ body:not(.go) .lm>span,body:not(.go) .lsm,body:not(.go) .hero-info{opacity:0}
 .rsvp-head{text-align:center;margin-bottom:44px}
 .rsvp-head .cap{color:var(--mute)}
 .rsvp-head h2{margin:0;white-space:nowrap;font-family:Outfit,sans-serif;font-weight:500;font-size:clamp(32px,10vw,72px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
-.stepper{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px;border-radius:999px;background:var(--ink2);border:1px solid rgba(245,246,248,.06)}
-.hl{position:absolute;top:8px;bottom:8px;left:8px;width:calc((100% - 16px)/4);border-radius:999px;background:#1C2029;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.stepper{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px;border-radius:999px;background:var(--ink2);border:1px solid rgba(245,246,248,.06)}
+.hl{position:absolute;top:8px;bottom:8px;left:8px;width:calc((100% - 16px)/5);border-radius:999px;background:#1C2029;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
 .st-b{position:relative;display:flex;justify-content:center;background:none;border:0;padding:0}
 .st-b[disabled]{cursor:default}
 .ic{width:50px;height:50px;border-radius:50%;background:#20242C;color:#9097A1;display:flex;align-items:center;justify-content:center;transition:background .3s,color .3s,transform .3s}
@@ -325,7 +325,8 @@ footer .cap{color:var(--mute);letter-spacing:.24em}
         <button type="button" class="st-b" aria-label="1단계 소속 지점"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg></span></button>
         <button type="button" class="st-b" aria-label="2단계 이름"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.5 1.7-2 3-2s2.4.5 3 2M14 10h4M14 13h3"/></svg></span></button>
         <button type="button" class="st-b" aria-label="3단계 LMS 참석"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span></button>
-        <button type="button" class="st-b" aria-label="4단계 확인"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+        <button type="button" class="st-b" aria-label="4단계 점심식사"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1.2-3.5 3.6-3.5 7v4H17"/></svg></span></button>
+        <button type="button" class="st-b" aria-label="5단계 확인"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
       </div>
       <div class="rform" id="rform">
         <div class="row" data-i="0" role="group" aria-label="소속 지점">
@@ -350,6 +351,13 @@ footer .cap{color:var(--mute);letter-spacing:.24em}
             <button type="button" class="opt c" data-val="불참" aria-pressed="false">불참</button>
           </div>
         </div>
+        <div class="row" data-i="3" role="group" aria-label="점심식사 참석">
+          <div class="lab"><b><i>04</i>LUNCH</b><span>점심식사 · 12:30 —</span></div>
+          <div class="opts two" data-group="lunch">
+            <button type="button" class="opt c" data-val="참석" aria-pressed="false">참석</button>
+            <button type="button" class="opt c" data-val="불참" aria-pressed="false">불참</button>
+          </div>
+        </div>
         <p class="rs-msg" id="rsMsg" role="alert"></p>
         <button type="button" class="next sub" id="next" aria-disabled="true"><span id="nextT">SUBMIT</span><span aria-hidden="true">→</span></button>
       </div>
@@ -362,6 +370,7 @@ footer .cap{color:var(--mute);letter-spacing:.24em}
             <div><dt>BRANCH</dt><dd id="mBr"></dd></div>
             <div><dt>NAME</dt><dd id="mNm"></dd></div>
             <div><dt>L.M.S</dt><dd id="mLm"></dd></div>
+            <div><dt>LUNCH</dt><dd id="mLu"></dd></div>
             <div><dt>DATE</dt><dd>01.08 FRI · 10:00 — 12:30</dd></div>
             <div><dt>VENUE</dt><dd>SPARKPLUS COEX<small>SEMINAR ROOM</small></dd></div>
           </dl>
@@ -550,18 +559,18 @@ footer .cap{color:var(--mute);letter-spacing:.24em}
 
 
   /* RSVP step flow */
-  var S={branch:null,name:'',lms:null},submitted=false;
+  var S={branch:null,name:'',lms:null,lunch:null},submitted=false;
   var sts=document.querySelectorAll('.st-b'),rows=document.querySelectorAll('.row');
   var nextB=document.getElementById('next'),nameEl=document.getElementById('name'),formEl=document.getElementById('rform'),doneEl=document.getElementById('doneBox');
-  function valid(s){return s===0?!!S.branch:s===1?!!S.name.trim():s===2?!!S.lms:true;}
-  function allOk(){return valid(0)&&valid(1)&&valid(2);}
+  function valid(s){return s===0?!!S.branch:s===1?!!S.name.trim():s===2?!!S.lms:s===3?!!S.lunch:true;}
+  function allOk(){return valid(0)&&valid(1)&&valid(2)&&valid(3);}
   function upd(){
-    var first=0;while(first<3&&valid(first))first++;
+    var first=0;while(first<4&&valid(first))first++;
     sts.forEach(function(b,i){
-      var st=submitted?'done':(i<3?(valid(i)?'done':(i===first?'on':'')):(first===3?'on':''));
+      var st=submitted?'done':(i<4?(valid(i)?'done':(i===first?'on':'')):(first===4?'on':''));
       b.setAttribute('data-s',st);b.disabled=false;
     });
-    document.getElementById('hl').style.transform='translateX('+((submitted?3:first)*100)+'%)';
+    document.getElementById('hl').style.transform='translateX('+((submitted?4:first)*100)+'%)';
     nextB.setAttribute('aria-disabled',allOk()&&!sending?'false':'true');
   }
   var msgEl=document.getElementById('rsMsg'),hintEl=document.getElementById('nameHint'),sending=false;
@@ -604,7 +613,7 @@ footer .cap{color:var(--mute);letter-spacing:.24em}
   function submit(){
     if(sending)return;
     if(CLOSED&&!DEMO){msg(CLOSED);return;}
-    var d={branch:BRANCH[S.branch],name:S.name.trim(),lms:full(S.lms)};
+    var d={branch:BRANCH[S.branch],name:S.name.trim(),lms:full(S.lms),after:full(S.lunch)};
     sending=true;msg('');document.getElementById('nextT').textContent='SENDING';upd();
     (DEMO?new Promise(function(res){setTimeout(function(){res({ok:true,updated:false});},600);}):callApi('submitApplication',d)).then(function(r){
       sending=false;document.getElementById('nextT').textContent='SUBMIT';
@@ -623,6 +632,7 @@ footer .cap{color:var(--mute);letter-spacing:.24em}
     document.getElementById('mNm').innerHTML='';var nm=document.getElementById('mNm');nm.appendChild(document.createTextNode(d.name));
     if(Object.keys(ROSTER).length){var em=document.createElement('em');em.textContent=inR?'명단 확인':'명단 외';if(!inR)em.className='x';nm.appendChild(em);}
     document.getElementById('mLm').textContent=att?'참석':'불참';
+    document.getElementById('mLu').textContent=S.lunch==='참석'?'참석':'불참';
     document.getElementById('mNote').textContent=DEMO?'TEST MODE · 실제로 저장되지 않았어요':'';
     var st=document.getElementById('stepper');scrollTo({top:st.getBoundingClientRect().top+pageYOffset-90,behavior:reduce?'auto':'smooth'});
   }
@@ -634,11 +644,11 @@ footer .cap{color:var(--mute);letter-spacing:.24em}
   },function(){});
   nextB.addEventListener('click',function(){
     if(sending)return;
-    if(!allOk()){var f=0;while(f<3&&valid(f))f++;rows[f].scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});if(f===1)nameEl.focus({preventScroll:true});return;}
+    if(!allOk()){var f=0;while(f<4&&valid(f))f++;rows[f].scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});if(f===1)nameEl.focus({preventScroll:true});return;}
     submit();});
   sts.forEach(function(b,i){b.addEventListener('click',function(){
     if(submitted)return;
-    var t=i<3?rows[i]:nextB;t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});if(i===1)setTimeout(function(){nameEl.focus({preventScroll:true});},300);});});
+    var t=i<4?rows[i]:nextB;t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});if(i===1)setTimeout(function(){nameEl.focus({preventScroll:true});},300);});});
   document.querySelectorAll('[data-group]').forEach(function(g){
     var k=g.getAttribute('data-group');
     g.querySelectorAll('button').forEach(function(b){
