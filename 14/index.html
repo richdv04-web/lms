@@ -178,7 +178,7 @@ body:not(.go) .lm>span,body:not(.go) .lsm,body:not(.go) .hero-info{opacity:0}
 
 footer{padding:80px 24px 56px;display:flex;flex-direction:column;align-items:center;gap:16px;border-top:1px solid var(--line)}
 .flogo{width:60px;height:60px;border-radius:50%;border:1px solid rgba(245,246,248,.4);display:flex;align-items:center;justify-content:center;color:var(--white)}
-.flogo svg{width:34px;height:auto;display:block;transform:translate(-2.5px,-1px)}
+.flogo svg{width:34px;height:21px;flex:none;overflow:visible;display:block;transform:translate(-2.5px,-1px)}
 footer .cap{color:var(--mute);letter-spacing:.24em}
 
 /* floating CTA (mobile) */
@@ -206,6 +206,8 @@ footer .cap{color:var(--mute);letter-spacing:.24em}
   .row{padding:22px 0}
   footer{padding:56px 24px 40px}
 }
+.mbr{display:none}
+@media (max-width:760px){.mbr{display:inline}}
 /* 글자 크게 설정(카톡·삼성 글꼴 크기) 대응 */
 .hero{grid-template-columns:minmax(0,1fr)}
 .hero-info{flex-wrap:wrap;row-gap:4px}
@@ -283,7 +285,7 @@ footer .cap{color:var(--mute);letter-spacing:.24em}
 <section class="hero">
   <h1 class="lms" aria-label="LMS Vol.14 The Next Advantage">
     <span class="lm" aria-hidden="true"><span>L</span></span>
-    <span class="lsm">Vol. 14<br>The Next Advantage</span>
+    <span class="lsm">Vol. 14<br>The Next<br class="mbr"> Advantage</span>
     <span class="lm" aria-hidden="true"><span style="animation-delay:.1s">M</span></span>
     <span class="lsm">Upgrade<br>Your Edge</span>
     <span class="lm" aria-hidden="true"><span style="animation-delay:.2s">S</span></span>
