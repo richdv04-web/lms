@@ -22,8 +22,8 @@
 <style>
 :root{--blue:#A82020;--ink:#0A0C10;--ink2:#13161C;--white:#F5F6F8;--mute:#8E949D;--line:rgba(245,246,248,.16)}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ink);color:var(--white);font-family:'SUIT Variable','SUIT',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;overflow-anchor:none}
+body{margin:0;background:var(--ink);color:var(--white);font-family:'SUIT Variable','SUIT',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -516,6 +516,7 @@ footer .cap{color:var(--mute);letter-spacing:.24em}
   function scene(){
     ticking=false;if(reduce)return;
     var vh=cur.querySelector('.cstage').offsetHeight||innerHeight;
+    var pr=party.getBoundingClientRect(),th=tiles[0].offsetHeight,tg=parseFloat(getComputedStyle(pGrid).columnGap)||20,txB=pTxt.lastElementChild.getBoundingClientRect().bottom-pTxt.parentElement.getBoundingClientRect().top;
     var cr=cur.getBoundingClientRect(),cp=clamp(-cr.top/(cur.offsetHeight-vh));
     var ts=seg(cp,.1,.34),fs=parseFloat(getComputedStyle(cT).fontSize),ty=(clamp((vh*.92-cr.top)/(vh*.5)));
     var targetY=(innerWidth<760?84:96)-vh/2,sc=1+((innerWidth<760?13:15)/fs-1)*ts;
@@ -529,15 +530,14 @@ footer .cap{color:var(--mute);letter-spacing:.24em}
     cL.style.transform='translateX('+((1-e)*28).toFixed(2)+'%)';cR.style.transform='translateX('+(-(1-e)*28).toFixed(2)+'%)';
     cC.style.opacity=seg(cp,.5,.66).toFixed(3);
     /* party scene */
-    var pr=party.getBoundingClientRect(),pp=clamp(-pr.top/(party.offsetHeight-vh));
+    var pp=clamp(-pr.top/(party.offsetHeight-vh));
     var holdP=-Math.min(Math.max(pr.top,0),vh);
     pBlack.style.transform='translateY('+holdP.toFixed(1)+'px)';
     var w=seg(pp,.04,.16);pBlue.style.clipPath='inset(0 '+((1-w)*100).toFixed(2)+'% 0 0)';
     var r1=seg(pp,.28,.38),r2=seg(pp,.44,.53),rise=r1,row=seg(pp,.55,.63),rot=seg(pp,.65,.79),drift=clamp((pp-.79)/.21);
     pTxt.style.opacity=(1-.5*seg(pp,.24,.31)-.5*seg(pp,.45,.53)).toFixed(3);
-    var tw=tiles[0].offsetWidth,th=tiles[0].offsetHeight,tg=parseFloat(getComputedStyle(pGrid).columnGap)||20;
-    var s0=(vh*(innerWidth<760?.56:.62))/th,sc=s0+(1-s0)*rot,ang=-24*rot;
-    var ch=th*s0,stTop=pTxt.parentElement.getBoundingClientRect().top,txB=pTxt.lastElementChild.getBoundingClientRect().bottom-stTop;
+        var s0=(vh*(innerWidth<760?.56:.62))/th,sc=s0+(1-s0)*rot,ang=-24*rot;
+    var ch=th*s0;
     var yOff=vh*.5+ch*.5+40,yMid=Math.max(0,(txB+Math.max(14,vh*.025))-(vh*.5-ch*.5));
     var ty=yOff+(yMid-yOff)*r1+(0-yMid)*r2;
     pGrid.style.transform='translate(-50%,-50%) translateY('+ty.toFixed(1)+'px) rotate('+ang.toFixed(2)+'deg) scale('+sc.toFixed(4)+')';
