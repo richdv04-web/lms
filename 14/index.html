@@ -211,7 +211,7 @@ footer .cap{color:var(--mute);letter-spacing:.24em}
 /* 글자 크게 설정(카톡·삼성 글꼴 크기) 대응 */
 .hero{grid-template-columns:minmax(0,1fr)}
 .hero-info{flex-wrap:wrap;row-gap:4px}
-.ctag{white-space:normal;text-wrap:balance}
+@media (max-width:760px){.ctag{letter-spacing:.1em}}
 .opt b,.opt span{word-break:keep-all}
 .g3 .opt{padding:0 4px}
 @media (prefers-reduced-motion:reduce){
